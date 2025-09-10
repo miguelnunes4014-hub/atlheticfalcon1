@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulação Athletic Falcon</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1c1c1c;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            background-color: #333333;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        header h1 {
+            font-size: 36px;
+        }
+
+        section {
+            padding: 30px 20px;
+            text-align: center;
+        }
+        section h2 {
+            color: #fff;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .elenco {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .jogador {
+            background-color: #333;
+            border: 2px solid #fff;
+            border-radius: 12px;
+            padding: 10px;
+            width: 150px;
+            text-align: center;
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+        .jogador img {
+            width: 100%;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+        .jogador:hover {
+            transform: scale(1.05);
+        }
+        .jogador p {
+            margin: 5px 0;
+        }
+
+        footer {
+            background-color: #333333;
+            color: #fff;
+            text-align: center;
+            padding: 15px;
+            font-weight: bold;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Simulação Athletic Falcon</h1>
+        <p>Selecione os jogadores disponíveis para montar seu time</p>
+    </header>
+
+    <section id="simulacao-elenco">
+        <h2>Elenco Disponível</h2>
+        <div class="elenco">
+            <!-- Jogadores fornecidos -->
+            <div class="jogador" onclick="alert('Selecionado: Samuel Nunes - GK')">
+                <img src="https://via.placeholder.com/150/000000/FFFFFF?text=GK" alt="Samuel Nunes">
+                <p><strong>Samuel Nunes</strong></p>
+                <p>GK</p>
+            </div>
+
+            <div class="jogador" onclick="alert('Selecionado: Matheus - PE/ATA')">
+                <img src="https://via.placeholder.com/150/000000/FFFFFF?text=PE/ATA" alt="Matheus">
+                <p><strong>Matheus</strong></p>
+                <p>PE/ATA</p>
+            </div>
+
+            <div class="jogador" onclick="alert('Selecionado: Pedro - MEI/ATA')">
+                <img src="https://via.placeholder.com/150/000000/FFFFFF?text=MEI/ATA" alt="Pedro">
+                <p><strong>Pedro</strong></p>
+                <p>MEI/ATA</p>
+            </div>
+
+            <div class="jogador" onclick="alert('Selecionado: João Euller - ZAG/VOL')">
+                <img src="https://via.placeholder.com/150/000000/FFFFFF?text=ZAG/VOL" alt="João Euller">
+                <p><strong>João Euller</strong></p>
+                <p>ZAG/VOL</p>
+            </div>
+
+            <div class="jogador" onclick="alert('Selecionado: Isac - PE/ATA')">
+                <img src="https://via.placeholder.com/150/000000/FFFFFF?text=PE/ATA" alt="Isac">
+                <p><strong>Isac</strong></p>
+                <p>PE/ATA</p>
+            </div>
+
+            <div class="jogador" onclick="alert('Selecionado: Pietro - MC')">
+                <img src="https://via.placeholder.com/150/000000/FFFFFF?text=MC" alt="Pietro">
+                <p><strong>Pietro</strong></p>
+                <p>MC</p>
+            </div>
+
+            <div class="jogador" onclick="alert('Selecionado: Miguel - VOL/LD')">
+                <img src="https://via.placeholder.com/150/000000/FFFFFF?text=VOL/LD" alt="Miguel">
+                <p><strong>Miguel</strong></p>
+                <p>VOL/LD</p>
+            </div>
+
+            <div class="jogador" onclick="alert('Selecionado: José Victor - ZAG')">
+                <img src="zezão de frente" alt="José Victor">
+                <p><strong>José Victor</strong></p>
+                <p>ZAG</p>
+            </div>
+
+            <div class="jogador" onclick="alert('Selecionado: Diogo - ATA')">
+                <img src="https://via.placeholder.com/150/000000/FFFFFF?text=ATA" alt="Diogo">
+                <p><strong>Diogo</strong></p>
+                <p>ATA</p>
+            </div>
+
+            <div class="jogador" onclick="alert('Selecionado: Paulo - ATA')">
+                <img src="https://via.placeholder.com/150/000000/FFFFFF?text=ATA" alt="Paulo">
+                <p><strong>Paulo</strong></p>
+                <p>ATA</p>
+            </div>
+
+            <div class="jogador" onclick="alert('Selecionado: Erik - ZAG')">
+                <img src="https://via.placeholder.com/150/000000/FFFFFF?text=ZAG" alt="Erik">
+                <p><strong>Erik</strong></p>
+                <p>ZAG</p>
+            </div>
+
+            <div class="jogador" onclick="alert('Selecionado: Gleidson - VOL/MC')">
+                <img src="https://via.placeholder.com/150/000000/FFFFFF?text=VOL/MC" alt="Gleidson">
+                <p><strong>Gleidson</strong></p>
+                <p>VOL/MC</p>
+            </div>
+
+            <div class="jogador" onclick="alert('Selecionado: Rafa - ZAG/GK')">
+                <img src="https://via.placeholder.com/150/000000/FFFFFF?text=ZAG/GK" alt="Rafa">
+                <p><strong>Rafa</strong></p>
+                <p>ZAG/GK</p>
+            </div>
+        </div>
+    </section>
+	<button onclick="window.location.href='formação athetic falcon.html'" style="
+    margin:20px;
+    padding:12px 20px;
+    background:#444;
+    border:2px solid #fff;
+    border-radius:8px;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+">⚽ Escalação Personalizada</button>
+
+    <footer>
+        &copy; 2025 Athletic Falcon - Todos os direitos reservados
+    </footer>
+
+</body>
+</html>
+<!-- Botão de Voltar -->
+<button id="voltar" onclick="voltarPagina()">Voltar</button>
+
+<style>
+#voltar {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  background: #FF4C4C; /* Vermelho */
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin: 15px 0;
+}
+
+#voltar:hover {
+  background: #E63939;
+}
+</style>
+
+<script>
+function voltarPagina() {
+  window.history.back(); // Volta para a página anterior
+}
+</script>
+

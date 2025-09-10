@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escalação Adversário</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+  }
+
+  h1 {
+    color: #FFD700;
+    margin-bottom: 20px;
+  }
+
+  #nome-time {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+  }
+
+  #jogadores-container {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .jogador {
+    display: flex;
+    gap: 10px;
+  }
+
+  .jogador input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    font-size: 14px;
+  }
+
+  button {
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: none;
+    background: #25D366;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+    margin-top: 10px;
+  }
+
+  #add-player {
+    background: #FFD700;
+    color: black;
+  }
+
+  #add-player:hover {
+    background: #FFC107;
+  }
+
+  #enviar:hover {
+    background: #128C7E;
+  }
+</style>
+</head>
+<body>
+
+<h1>Escalação - Time Adversário</h1>
+
+<input type="text" id="nome-time" placeholder="Nome do time adversário">
+
+<div id="jogadores-container">
+  <!-- Campos de jogadores serão adicionados aqui -->
+</div>
+
+<button id="add-player">Adicionar Jogador</button>
+<button id="enviar">Finalizar e Enviar</button>
+
+<script>
+const numeroWhats = "5518991181602"; // Coloque o número do WhatsApp do destinatário
+const maxJogadores = 11;
+
+const container = document.getElementById("jogadores-container");
+const addPlayerBtn = document.getElementById("add-player");
+const enviarBtn = document.getElementById("enviar");
+const nomeTimeInput = document.getElementById("nome-time");
+
+let contador = 0;
+
+// Função para adicionar jogador
+function adicionarJogador() {
+  if (contador >= maxJogadores) {
+    alert("Você já adicionou 11 jogadores!");
+    return;
+  }
+
+  const div = document.createElement("div");
+  div.classList.add("jogador");
+
+  const nomeInput = document.createElement("input");
+  nomeInput.placeholder = "Nome do jogador";
+
+  const posInput = document.createElement("input");
+  posInput.placeholder = "Posição";
+
+  div.appendChild(nomeInput);
+  div.appendChild(posInput);
+  container.appendChild(div);
+
+  contador++;
+}
+
+addPlayerBtn.addEventListener("click", adicionarJogador);
+
+// Função para enviar lista para WhatsApp
+enviarBtn.addEventListener("click", () => {
+  const nomeTime = nomeTimeInput.value.trim();
+  if (!nomeTime) {
+    return alert("Por favor, preencha o nome do time adversário!");
+  }
+
+  const jogadores = Array.from(container.querySelectorAll(".jogador"));
+  if (jogadores.length === 0) {
+    return alert("Adicione pelo menos 1 jogador!");
+  }
+
+  let mensagem = `Escalação do time adversário: ${nomeTime}\n`;
+  jogadores.forEach((div, index) => {
+    const inputs = div.querySelectorAll("input");
+    const nome = inputs[0].value.trim();
+    const pos = inputs[1].value.trim();
+
+    if (!nome || !pos) return; // ignora campos vazios
+
+    mensagem += `${index + 1}. ${nome} - ${pos}\n`;
+  });
+
+  const url = `https://wa.me/${numeroWhats}?text=${encodeURIComponent(mensagem)}`;
+  window.open(url, "_blank");
+});
+
+// Inicializa com 1 jogador por padrão
+adicionarJogador();
+</script>
+
+</body>
+</html>
+<!-- Botão de Voltar -->
+<button id="voltar" onclick="voltarPagina()">Voltar</button>
+
+<style>
+#voltar {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  background: #FF4C4C; /* Vermelho */
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin: 15px 0;
+}
+
+#voltar:hover {
+  background: #E63939;
+}
+</style>
+
+<script>
+function voltarPagina() {
+  window.history.back(); // Volta para a página anterior
+}
+</script>
+

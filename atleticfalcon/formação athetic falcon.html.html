@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Escalação - Athletic Falcon</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  h1 {
+    margin: 20px 0;
+    text-align: center;
+  }
+
+  /* Container geral */
+  .container {
+    display: flex;
+    gap: 20px;
+  }
+
+  /* Campo */
+  #campo {
+    position: relative;
+    width: 600px;
+    height: 900px;
+    background: #1e8f1e;
+    border: 5px solid white;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  }
+
+  /* Divisões táticas */
+  .linha {
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: white;
+  }
+  .linha.defesa { top: 650px; }
+  .linha.meio { top: 400px; }
+  .linha.ataque { top: 150px; }
+
+  /* Jogadores */
+  .jogador {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #333;
+    border: 2px solid white;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    position: absolute;
+    cursor: grab;
+    overflow: hidden;
+  }
+  .jogador:active { cursor: grabbing; }
+  .jogador img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    margin-bottom: 2px;
+    object-fit: cover;
+  }
+
+  /* Banco de reservas */
+  #banco {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 150px;
+  }
+  #banco h2 { text-align: center; }
+
+  #banco .jogador-banco {
+    width: 120px;
+    height: 60px;
+    background: #333;
+    border: 2px solid white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<h1>Simulação Athletic Falcon</h1>
+<div class="container">
+  <!-- Campo -->
+  <div id="campo">
+    <div class="linha defesa"></div>
+    <div class="linha meio"></div>
+    <div class="linha ataque"></div>
+
+    <!-- Jogadores iniciais no campo -->
+    <div class="jogador" style="top:800px; left:260px;" draggable="true">
+      <img src="fotos/samuel.jpg" alt="Samuel Nunes">
+      GK<br>Samuel
+    </div>
+    <div class="jogador" style="top:650px; left:100px;" draggable="true">
+      <img src="fotos/joao.jpg" alt="João Euller">
+      ZAG<br>João
+    </div>
+    <div class="jogador" style="top:650px; left:400px;" draggable="true">
+      <img src="fotos/jose.jpg" alt="José Victor">
+      ZAG<br>José
+    </div>
+    <div class="jogador" style="top:350px; left:150px;" draggable="true">
+      <img src="fotos/pietro.jpg" alt="Pietro">
+      MC<br>Pietro
+    </div>
+    <div class="jogador" style="top:350px; left:350px;" draggable="true">
+      <img src="fotos/gleidson.jpg" alt="Gleidson">
+      MC<br>Gleidson
+    </div>
+    <div class="jogador" style="top:200px; left:100px;" draggable="true">
+      <img src="fotos/pedro.jpg" alt="Pedro">
+      MEI<br>Pedro
+    </div>
+    <div class="jogador" style="top:200px; left:400px;" draggable="true">
+      <img src="fotos/matheus.jpg" alt="Matheus">
+      PE<br>Matheus
+    </div>
+    <div class="jogador" style="top:100px; left:200px;" draggable="true">
+      <img src="fotos/diogo.jpg" alt="Diogo">
+      ATA<br>Diogo
+    </div>
+    <div class="jogador" style="top:50px; left:300px;" draggable="true">
+      <img src="fotos/paulo.jpg" alt="Paulo">
+      ATA<br>Paulo
+    </div>
+  </div>
+
+  <!-- Banco de reservas (fixo) -->
+  <div id="banco">
+    <h2>Banco de reservas</h2>
+    <div class="jogador-banco">Miguel</div>
+    <div class="jogador-banco">Isac</div>
+    <div class="jogador-banco">Erik</div>
+    <div class="jogador-banco">Rafa</div>
+  </div>
+</div>
+
+<script>
+  // Jogadores arrastáveis apenas no campo
+  const jogadores = document.querySelectorAll(".jogador");
+
+  jogadores.forEach(jogador => {
+    jogador.addEventListener("dragstart", (e) => {
+      e.dataTransfer.setData("text/plain", e.target.innerText);
+      e.target.classList.add("dragging");
+    });
+
+    jogador.addEventListener("dragend", (e) => {
+      e.target.classList.remove("dragging");
+    });
+  });
+
+  const campo = document.getElementById("campo");
+  campo.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    const dragging = document.querySelector(".dragging");
+    if(dragging){
+      const rect = campo.getBoundingClientRect();
+      dragging.style.left = (e.clientX - rect.left - dragging.offsetWidth/2) + "px";
+      dragging.style.top = (e.clientY - rect.top - dragging.offsetHeight/2) + "px";
+    }
+  });
+</script>
+
+</body>
+</html>
+<!-- Botão de Voltar -->
+<button id="voltar" onclick="voltarPagina()">Voltar</button>
+
+<style>
+#voltar {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  background: #FF4C4C; /* Vermelho */
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin: 15px 0;
+}
+
+#voltar:hover {
+  background: #E63939;
+}
+</style>
+
+<script>
+function voltarPagina() {
+  window.history.back(); // Volta para a página anterior
+}
+</script>
+
+
+
